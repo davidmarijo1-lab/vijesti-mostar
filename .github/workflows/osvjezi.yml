@@ -1,0 +1,54 @@
+name: Osvjezi vijesti
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"   # svakih 30 minuta (GitHub zna kasniti nekoliko minuta)
+  workflow_dispatch:          # dugme "Run workflow" za rucno pokretanje
+  push:
+    branches: [main]
+    paths: ["feeds.txt", "vijesti.py"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  osvjezi:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preuzmi vijesti i napravi stranicu
+        run: python vijesti.py --izlaz site/index.html
+
+      - name: Spremi arhivu (da se vijesti pamte 7 dana)
+        run: |
+          git config user.name "vijesti-bot"
+          git config user.email "vijesti-bot@users.noreply.github.com"
+          git add vijesti_arhiva.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Osvjezena arhiva vijesti"
+            git pull --rebase
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
