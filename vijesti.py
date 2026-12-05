@@ -1,3 +1,4 @@
+import os
 import re
 import sys
 import time
@@ -14,12 +15,15 @@ MAX_BEZ_DATUMA = 8
 IZLAZ = "vijesti.html"
 ARHIVA = "vijesti_arhiva.json"
 ZADRZI_DANA = 7
+if "--izlaz" in sys.argv:
+    IZLAZ = sys.argv[sys.argv.index("--izlaz") + 1]
 
 STRANICA = r"""<!doctype html>
 <html lang="hr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Mostar vijesti</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -403,6 +407,9 @@ def osvjezi():
         "errors": greske,
     }
     js = json.dumps(podaci, ensure_ascii=False).replace("</", "<\\/")
+    mapa = os.path.dirname(IZLAZ)
+    if mapa:
+        os.makedirs(mapa, exist_ok=True)
     with open(IZLAZ, "w", encoding="utf-8") as fh:
         fh.write(STRANICA.replace("__PODACI__", js))
     print(f"[{sad:%d.%m. %H:%M} UTC] {len(zadrzano)} vijesti u arhivi, {len(nove)} preuzeto, "
