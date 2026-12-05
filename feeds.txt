@@ -1,0 +1,56 @@
+# FORMAT: OZNAKA | adresa
+#   VELIKI = veliki portal (prikazuju se samo vijesti s kljucnim rijecima ispod)
+#   MALI   = mali, lokalni izvor (prikazuje sve, oznaceno sa [MALI *])
+#   SVE    = bez oznake i bez filtera
+# Mozete staviti i samo naslovnicu portala, skripta sama trazi RSS.
+# NAPOMENA: adrese nisam mogao provjeriti, pa neke mozda nece raditi.
+# Ako ne rade, ispisat ce se na kraju pod [GRESKA]. Obrisite ih ili ispravite.
+
+#KLJUCNE: mostar, hercegovin, neretva, sveuciliste u mostaru, sveučilište u mostaru, univerzitet dzemal bijedic, džemal bijedić, studentski
+
+# --- Pretraga (bez filtera) ---
+SVE | https://news.google.com/rss/search?q=Mostar
+
+# --- MALI / LOKALNI izvori (Mostar i Hercegovina) ---
+MALI | https://bljesak.info
+MALI | https://hercegovina.info
+MALI | https://dnevni-list.ba
+MALI | https://jabuka.tv
+MALI | https://mostar.ba
+
+# --- VELIKI portali (filtrirano na Mostar/Hercegovinu) ---
+VELIKI | https://www.klix.ba
+VELIKI | https://www.oslobodjenje.ba
+VELIKI | https://avaz.ba
+VELIKI | https://n1info.ba
+VELIKI | https://www.slobodnaevropa.org
+VELIKI | https://www.vecernji.ba
+VELIKI | https://federalna.ba
+VELIKI | https://faktor.ba
+VELIKI | https://source.ba
+VELIKI | https://www.index.hr
+VELIKI | https://www.fokus.ba
+VELIKI | https://www.mondo.ba
+VELIKI | https://slobodna-bosna.ba
+VELIKI | https://zurnal.info
+VELIKI | https://24sata.info
+
+# --- Posao i ekonomija (zanimljivo vama kao ekonomistima) ---
+VELIKI | https://www.capital.ba
+VELIKI | https://www.ekapija.ba
+
+# --- STUDENTSKI IZVORI (MALI = ispisuje sve) ---
+# Adrese ispod sam vidio u rezultatima pretrage, pa su najpouzdanije.
+MALI | https://sum.ba
+MALI | https://ef.sum.ba
+MALI | https://ff.sum.ba
+MALI | https://pf.sum.ba
+MALI | https://mef.sum.ba
+MALI | https://farf.sum.ba
+MALI | https://fpmoz.sum.ba
+MALI | https://aptf.sum.ba
+MALI | https://fsre.sum.ba
+MALI | https://unmo.ba
+MALI | https://farmacija.unmo.ba
+# Studentski centar (SCM) i Studentski zbor: nisam nasao njihovu zasebnu adresu.
+# Ako je znate, dodajte red npr:  MALI | https://adresa-scm.ba
